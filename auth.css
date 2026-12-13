@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
+:root{--orange:#ff7900;--orange-dark:#ed6800;--ink:#252321;--muted:#898681;--line:#f0ede9}
+*{box-sizing:border-box}a,a:hover,a:focus,a:active{text-decoration:none!important}body{margin:0;background:#fffaf5;color:var(--ink);font:14px 'DM Sans',sans-serif;min-height:100vh}a{color:var(--orange-dark);text-decoration:none!important}button,input{font:inherit}button{cursor:pointer}.auth-wrap{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.85fr)}.auth-panel{width:100%;max-width:560px;padding:clamp(25px,5vw,62px);margin:auto}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font:800 21px Poppins,sans-serif;margin-bottom:42px}.brand-mark{width:40px;height:40px;display:grid;place-items:center;background:var(--orange);border-radius:13px;color:white;font-size:14px;box-shadow:0 6px 14px #ff790044}.brand small{display:block;font:700 8px 'DM Sans';letter-spacing:2px;color:#aaa;margin-top:5px}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--orange);margin:0 0 10px}.auth-panel h1{font:700 clamp(28px,3vw,37px) Poppins,sans-serif;letter-spacing:-1px;margin:0 0 8px}.subtitle{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 24px}.role-badge{display:inline-flex;background:#fff0df;color:#a14f00;border-radius:20px;padding:7px 11px;font-size:11px;font-weight:700;margin-bottom:18px}.social-btn{width:100%;height:46px;border:1px solid #e9e4df;border-radius:11px;background:white;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;color:#333;margin:10px 0}.social-btn:hover{background:#fffaf5;border-color:#ffc48d}.social-logo{width:22px;height:22px;object-fit:contain;flex:0 0 22px}.or{display:flex;align-items:center;gap:12px;color:#aaa;font-size:10px;margin:20px 0}.or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}.field{display:block;margin:14px 0;color:#5b5650;font-size:11px;font-weight:700}.field input,.field select{display:block;width:100%;margin-top:8px;border:1px solid #e8e2dc;border-radius:10px;background:white;padding:13px 12px;outline:none;font-size:13px}.field input:focus,.field select:focus{border-color:#ffab58;box-shadow:none}.primary{width:100%;border:0;background:var(--orange);color:white;border-radius:10px;padding:14px;font-weight:800;margin-top:8px}.primary:hover{background:var(--orange-dark)}.switch{font-size:12px;text-align:center;color:#777;margin:22px 0 0}.message{padding:11px 13px;border-radius:10px;background:#fff0e9;color:#a13c18;font-size:12px;line-height:1.5;margin:12px 0}.message.success{background:#eaf8ef;color:#1c7540}.auth-art{position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#ff7900,#ffa32f);color:white;min-height:100vh}.auth-art:before,.auth-art:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:70%;aspect-ratio:1}.auth-art:after{width:48%}.art-food{position:relative;z-index:1;font-size:clamp(120px,18vw,220px);filter:drop-shadow(0 20px 15px #a3443c45);animation:bob 2.5s ease-in-out infinite}.art-caption{position:absolute;bottom:12%;left:12%;font:500 22px Poppins;line-height:1.4}.art-caption strong{font-size:29px}.small-note{font-size:10px;color:#aaa;line-height:1.6;margin-top:18px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.topline .brand{margin-bottom:30px}.back{font-size:12px;font-weight:700}@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(3deg)}}@media(max-width:760px){.auth-wrap{grid-template-columns:1fr}.auth-panel{max-width:520px;padding:28px 22px 36px}.brand{margin-bottom:32px}.auth-art{display:none}}
+/* Compact mobile authentication screens matching the supplied EAT2Go reference */
+@media(max-width:760px){
+ body{background:#fff}.auth-wrap{min-height:100dvh;display:block;background:#fff}.auth-panel{max-width:390px;padding:22px 22px 30px;margin:0 auto}.topline{justify-content:center}.topline .brand{margin:0 auto 28px;font-size:23px}.topline .back{display:none}.brand-mark{display:none}.brand small{font-size:7px;letter-spacing:2.2px}.role-badge{display:block;width:max-content;margin:0 auto 18px;font-size:9px}.auth-panel .eyebrow{text-align:left;font-size:9px;letter-spacing:.7px;margin-bottom:5px}.auth-panel h1{font-size:20px;letter-spacing:-.4px;margin-bottom:5px}.subtitle{font-size:10px;margin-bottom:16px}.social-btn{height:38px;border:1px solid #e7e2dc;border-radius:9px;font-size:10px;margin:8px 0}.or{font-size:9px;margin:13px 0}.field{margin:10px 0;font-size:10px}.field input,.field select{margin-top:5px;padding:10px;border:1px solid #cfcac4;border-radius:9px;font-size:11px}.primary{padding:11px;border-radius:22px;font-size:11px;margin-top:6px}.switch{font-size:10px;margin-top:17px}.message{font-size:10px}.small-note{font-size:9px}.auth-art{display:none}
+}
+
+
+/* WCAG-oriented accessibility enhancements */
+.skip-link{position:absolute;top:8px;left:8px;z-index:9999;padding:12px 16px;background:#252321;color:#fff;border-radius:8px;transform:translateY(-160%);text-decoration:underline;font-weight:700}
+.skip-link:focus{transform:translateY(0);outline:3px solid #ffb35c;outline-offset:3px}
+:focus-visible{outline:3px solid #8a3f00!important;outline-offset:3px!important}
+.field input:focus-visible,.field select:focus-visible,.primary:focus-visible,.social-btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #8a3f00;outline-offset:3px}
+.field input:focus-visible,.field select:focus-visible{outline:1px solid #E97900!important;outline-offset:0!important}
+.field input,.field select{color:#252321}
+.field input::placeholder{color:#625d57;opacity:1}
+.subtitle,.switch,.small-note{color:#625d57}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Official EAT2Go logo used throughout authentication pages */
+.auth-panel .brand-logo{width:auto;height:62px;max-width:220px;object-fit:contain}.auth-panel .brand{gap:12px}.topline .brand-logo{width:auto;height:62px;max-width:220px}
+.password-control{display:flex;align-items:center;margin-top:8px;border:1px solid #d5c9ba;border-radius:10px;background:#fff}.password-control:focus-within{border-color:var(--primary-orange);box-shadow:0 0 0 1px rgba(255,137,0,.22)}.password-control input{flex:1;min-width:0;margin:0!important;border:0!important;background:transparent!important}.password-control input:focus{border-color:transparent!important;box-shadow:none!important}.password-control input:focus-visible{outline:none!important;outline-offset:0!important}.password-toggle{align-self:stretch;flex:0 0 42px;display:grid;place-items:center;border:0;border-radius:0 10px 10px 0;background:transparent;color:var(--primary-orange);padding:0}.password-toggle:focus-visible{outline:2px solid #E97900!important;outline-offset:1px!important}.password-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.password-eye-slash{opacity:0;transition:opacity .15s ease}.password-toggle[aria-pressed="true"] .password-eye-slash{opacity:1}.login-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px;color:#514b45;font-size:12px}.remember-option{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.remember-option input{width:16px;height:16px;accent-color:#193e35}.forgot-password{color:#625d57;font-size:11px}
+
+:root{--primary-orange:#FF8900;--forest-green:#292929;--warm-white:#FFF4E8;--soft-peach:#FFF4E8;--charcoal:#292929;--light-gray:#E5E5E5;--white:#FFFFFF;--success-green:#777777;--error-red:#E53935}
+body{background:#fff;color:var(--charcoal)}
+.auth-wrap{background:var(--warm-white)}
+.auth-panel{background:var(--white);border-radius:20px}
+a,.back,.password-toggle{color:#E97900}
+.brand,.auth-panel h1{color:var(--forest-green)}
+.brand>span>span{color:var(--primary-orange)}
+.auth-panel .eyebrow{color:var(--primary-orange)}
+.brand-mark,.primary{background:var(--primary-orange);color:#FFFFFF}
+.primary:hover{background:#E97900;color:#FFFFFF}
+.auth-art{background:var(--primary-orange);color:var(--charcoal)}
+.role-badge{background:var(--soft-peach);color:var(--forest-green)}
+.field input,.field select,.password-control{border-color:var(--light-gray);color:var(--charcoal)}
+.field input:focus,.field select:focus{border-color:var(--primary-orange);box-shadow:none}
+.message{background:var(--soft-peach);color:#713719}
+.message.success{background:#eaf4ee;color:var(--success-green)}
+.social-btn{border-color:var(--light-gray);color:var(--charcoal)}
+.social-btn:hover{background:var(--warm-white);border-color:var(--primary-orange)}
+.or:before,.or:after{background:var(--light-gray)}
+.remember-option input{accent-color:var(--primary-orange)}
+.forgot-password,.subtitle,.switch,.small-note{color:#625d57}
+.skip-link{background:#292929}
+:focus-visible{outline-color:#E97900!important}
+@media(max-width:760px){body,.auth-wrap{background:var(--warm-white)}.auth-panel{border-radius:16px}}
+
+.account-switch-popup{width:min(360px,calc(100% - 32px));border:0;border-radius:20px;padding:26px 24px 22px;text-align:center;color:var(--charcoal);box-shadow:0 24px 70px #20160c40}
+.account-switch-popup::backdrop{background:#17120dcc;backdrop-filter:blur(3px)}
+.account-switch-icon{width:48px;height:48px;margin:0 auto 14px;display:grid;place-items:center;border-radius:50%;background:#fff0d7;color:#a85100;font-size:28px;font-weight:800}
+.account-switch-popup h2{margin:0 0 8px;font:700 20px Poppins,sans-serif}
+.account-switch-popup p{margin:0 0 18px;color:#625d57;font-size:13px;line-height:1.55}
+.account-switch-popup .primary{margin:0;border-radius:12px}
+
+.role-field{min-width:0;border:0;padding:0}
+.role-field legend{float:none;width:auto;margin:0 0 8px;color:#514b45;font-size:11px;font-weight:700}
+.role-picker{position:relative}
+.role-picker summary{min-height:54px;display:flex;align-items:center;gap:12px;padding:9px 14px;border:1px solid #e5dfd8;border-radius:14px;background:#fff;cursor:pointer;list-style:none;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.role-picker summary::-webkit-details-marker{display:none}
+.role-picker summary:hover,.role-picker[open] summary{border-color:#ffad59;background:#fffdf9}
+.role-picker[open] summary{box-shadow:0 0 0 3px #ff890018}
+.role-picker-icon,.role-picker-option-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:#fff2df;font-size:18px}
+.role-picker-copy,.role-picker-option-copy{min-width:0;display:grid;gap:2px}
+.role-picker-copy strong,.role-picker-option-copy strong{color:#292929;font-size:12px;font-weight:800}
+.role-picker-copy small,.role-picker-option-copy small{color:#77716a;font-size:10px;font-weight:500}
+.role-picker-chevron{margin-left:auto;color:#8a4c10;font-size:19px;line-height:1;transition:transform .18s ease}
+.role-picker[open] .role-picker-chevron{transform:rotate(180deg)}
+.role-picker-options{position:absolute;z-index:20;top:calc(100% + 7px);left:0;right:0;display:grid;gap:4px;padding:8px;border:1px solid #f0e5d7;border-radius:16px;background:#fff;box-shadow:0 16px 38px #37230d24;animation:role-picker-enter .16s ease-out}
+.role-picker-option{display:flex;align-items:center;gap:10px;min-height:56px;margin:0;padding:9px 10px;border:1px solid transparent;border-radius:11px;background:#fff;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.role-picker-option:hover{transform:translateY(-1px);background:#fff8ef}
+.role-picker-option:has(input:checked){border-color:#ffd19f;background:#fff5e8}
+.role-picker-option input{width:17px;height:17px;flex:0 0 17px;margin:0 0 0 auto;accent-color:#ed7900}
+.role-picker-option:focus-within{outline:2px solid #ffad59;outline-offset:1px}
+@keyframes role-picker-enter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.optional-field-label{color:#77716a;font-size:10px;font-weight:500}
+.reset-login-link{display:block;text-align:center;color:#fff}

@@ -1,0 +1,909 @@
+html.eat2go-dark-mode {
+  color-scheme: dark;
+  --e2-bg: #151515;
+  --e2-ink: #f2f2f2;
+  --e2-muted: #b0b0b0;
+  --e2-line: #3b3b3b;
+}
+
+html.eat2go-dark-mode body {
+  background: var(--e2-bg) !important;
+  color: var(--e2-ink);
+}
+
+.dash-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-theme-toggle {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #eee8df;
+  border-radius: 12px;
+  background: #fff;
+  color: #5f5145;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.dash-theme-toggle:hover {
+  border-color: #ffd2a0;
+  background: #fff4e8;
+  color: #9a4d00;
+}
+
+.dash-theme-toggle i {
+  font-size: 17px;
+}
+
+html.eat2go-dark-mode .dash-sidebar,
+html.eat2go-dark-mode .dash-topbar,
+html.eat2go-dark-mode .dash-card,
+html.eat2go-dark-mode .dropdown-menu,
+html.eat2go-dark-mode .profile-menu-toggle,
+html.eat2go-dark-mode .store-orders-panel,
+html.eat2go-dark-mode .store-order-card,
+html.eat2go-dark-mode .store-orders-empty,
+html.eat2go-dark-mode .store-profile-heading,
+html.eat2go-dark-mode .store-profile-preview,
+html.eat2go-dark-mode .store-profile-panel,
+html.eat2go-dark-mode .store-profile-dropzone,
+html.eat2go-dark-mode .rider-current-delivery,
+html.eat2go-dark-mode .rider-order-pricing,
+html.eat2go-dark-mode .rider-local-map,
+html.eat2go-dark-mode .rider-current-statuses > div,
+html.eat2go-dark-mode .rider-current-route,
+html.eat2go-dark-mode .rider-current-price,
+html.eat2go-dark-mode .rider-customer-contact,
+html.eat2go-dark-mode .rider-proof-card,
+html.eat2go-dark-mode .delivery-chat,
+html.eat2go-dark-mode .delivery-chat-message {
+  border-color: #3b3b3b !important;
+  background: #222 !important;
+  color: #f0f0f0 !important;
+}
+
+html.eat2go-dark-mode .dash-brand,
+html.eat2go-dark-mode .dash-greeting,
+html.eat2go-dark-mode .dash-topbar strong,
+html.eat2go-dark-mode .dash-main-content h2,
+html.eat2go-dark-mode .dash-main-content h3,
+html.eat2go-dark-mode .dash-main-content h4,
+html.eat2go-dark-mode .store-profile-heading h2,
+html.eat2go-dark-mode .store-profile-panel h3,
+html.eat2go-dark-mode .store-order-card h4,
+html.eat2go-dark-mode .profile-menu-identity strong,
+html.eat2go-dark-mode .profile-menu-email {
+  color: #f0f0f0 !important;
+}
+
+html.eat2go-dark-mode .dash-nav {
+  color: #dedede !important;
+}
+
+html.eat2go-dark-mode .dash-nav.active,
+html.eat2go-dark-mode .dash-nav:hover {
+  background: #3a2a19 !important;
+  color: #ffb34e !important;
+}
+
+html.eat2go-dark-mode .dash-nav-label,
+html.eat2go-dark-mode .small-muted,
+html.eat2go-dark-mode .dash-subtitle,
+html.eat2go-dark-mode .store-profile-heading p,
+html.eat2go-dark-mode .store-profile-email {
+  color: #b0b0b0 !important;
+}
+
+html.eat2go-dark-mode .dash-pill,
+html.eat2go-dark-mode .dash-metric-icon,
+html.eat2go-dark-mode .store-profile-status,
+html.eat2go-dark-mode .store-profile-panel-icon,
+html.eat2go-dark-mode .rider-current-statuses > div,
+html.eat2go-dark-mode .rider-current-route,
+html.eat2go-dark-mode .rider-current-price,
+html.eat2go-dark-mode .rider-customer-contact,
+html.eat2go-dark-mode .rider-order-pricing,
+html.eat2go-dark-mode .rider-local-map,
+html.eat2go-dark-mode .store-orders-hint,
+html.eat2go-dark-mode .profile-menu-avatar,
+html.eat2go-dark-mode .store-order-count {
+  background: #2b2b2b !important;
+  color: #f0f0f0 !important;
+}
+
+html.eat2go-dark-mode .store-workspace-tabs .nav-link:not(.active) {
+  color: #dedede !important;
+}
+
+html.eat2go-dark-mode .dash-action-outline,
+html.eat2go-dark-mode .dash-theme-toggle {
+  border-color: #444 !important;
+  background: #292929 !important;
+  color: #f0f0f0 !important;
+}
+
+html.eat2go-dark-mode .dash-theme-toggle:hover,
+html.eat2go-dark-mode .dash-action-outline:hover {
+  border-color: #8d5c2a !important;
+  background: #35291f !important;
+  color: #ffb34e !important;
+}
+
+html.eat2go-dark-mode .form-control,
+html.eat2go-dark-mode .form-select,
+html.eat2go-dark-mode .store-profile-control,
+html.eat2go-dark-mode .delivery-chat-form textarea {
+  border-color: #4a4a4a !important;
+  background-color: #1b1b1b !important;
+  color: #f0f0f0 !important;
+}
+
+html.eat2go-dark-mode .form-control::placeholder,
+html.eat2go-dark-mode .delivery-chat-form textarea::placeholder {
+  color: #aaa !important;
+}
+
+html.eat2go-dark-mode .table {
+  --bs-table-color: #e8e8e8;
+  --bs-table-bg: #202020;
+  --bs-table-border-color: #414141;
+  --bs-table-striped-bg: #292929;
+  --bs-table-striped-color: #f0f0f0;
+  --bs-table-hover-bg: #333;
+  --bs-table-hover-color: #fff;
+}
+
+html.eat2go-dark-mode .table-light,
+html.eat2go-dark-mode .bg-white,
+html.eat2go-dark-mode .bg-light {
+  background-color: #222 !important;
+  color: #f0f0f0 !important;
+}
+
+html.eat2go-dark-mode .rider-current-eyebrow,
+html.eat2go-dark-mode .rider-current-price-label,
+html.eat2go-dark-mode .store-profile-preview-meta,
+html.eat2go-dark-mode .delivery-chat-message-meta,
+html.eat2go-dark-mode .delivery-chat-message-meta time {
+  color: #b8b8b8 !important;
+}
+
+html.eat2go-dark-mode .dropdown-divider {
+  border-color: #444 !important;
+}
+
+@media (max-width: 575px) {
+  .dash-topbar-actions {
+    gap: 6px;
+  }
+
+  .dash-theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.cashier-payment-card {
+  height: 100%;
+  padding: 18px;
+  border: 1px solid #eee8df;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(41, 41, 41, .05);
+}
+
+.cashier-payment-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cashier-payment-order {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cashier-payment-eyebrow {
+  color: #a35a00;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+}
+
+.cashier-payment-customer {
+  overflow-wrap: anywhere;
+  color: #292929;
+  font-size: 15px;
+}
+
+.cashier-payment-pending {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #f1dfb8;
+  border-radius: 999px;
+  background: #fff8e9;
+  color: #755a19;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cashier-payment-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.cashier-payment-detail {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #f0ece6;
+  border-radius: 11px;
+  background: #faf8f5;
+}
+
+.cashier-payment-detail > span {
+  color: #81776c;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.cashier-payment-detail > strong {
+  overflow-wrap: anywhere;
+  color: #292929;
+  font-size: 13px;
+}
+
+.cashier-payment-detail-amount > strong {
+  color: #21633b;
+  font-size: 15px;
+}
+
+.cashier-payment-form {
+  display: grid;
+  gap: 12px;
+}
+
+.cashier-payment-choice-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cashier-payment-choice-legend {
+  float: none;
+  width: auto;
+  margin: 0 0 8px;
+  color: #5e554b;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.cashier-payment-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cashier-payment-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 9px 10px;
+  border: 1px solid #e8e2d9;
+  border-radius: 12px;
+  background: #fff;
+  color: #292929;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+
+.cashier-payment-option:hover {
+  border-color: #c9b9a4;
+  background: #fffdfa;
+}
+
+.cashier-payment-option input {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #198754;
+}
+
+.cashier-payment-option-failed input {
+  accent-color: #c0392b;
+}
+
+.cashier-payment-option:focus-within {
+  outline: 3px solid rgba(255, 137, 0, .28);
+  outline-offset: 2px;
+}
+
+.cashier-payment-option:has(input:checked) {
+  border-color: #198754;
+  background: #f0faf3;
+  box-shadow: 0 0 0 2px rgba(25, 135, 84, .08);
+}
+
+.cashier-payment-option-failed:has(input:checked) {
+  border-color: #c0392b;
+  background: #fff3f1;
+  box-shadow: 0 0 0 2px rgba(192, 57, 43, .08);
+}
+
+.cashier-payment-option-icon {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: #e8f6ec;
+  color: #198754;
+  font-size: 15px;
+}
+
+.cashier-payment-option-failed .cashier-payment-option-icon {
+  background: #fff0ed;
+  color: #c0392b;
+}
+
+.cashier-payment-option-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cashier-payment-option-copy strong {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.cashier-payment-option-copy small {
+  color: #7a7269;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.cashier-payment-submit {
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 14px;
+}
+
+html.eat2go-dark-mode .cashier-payment-card {
+  border-color: #3b3b3b;
+  background: #222;
+  color: #f0f0f0;
+}
+
+html.eat2go-dark-mode .cashier-payment-customer,
+html.eat2go-dark-mode .cashier-payment-option,
+html.eat2go-dark-mode .cashier-payment-detail > strong {
+  color: #f0f0f0;
+}
+
+html.eat2go-dark-mode .cashier-payment-detail {
+  border-color: #3b3b3b;
+  background: #2b2b2b;
+}
+
+html.eat2go-dark-mode .cashier-payment-detail > span,
+html.eat2go-dark-mode .cashier-payment-choice-legend,
+html.eat2go-dark-mode .cashier-payment-option-copy small {
+  color: #b8b8b8;
+}
+
+html.eat2go-dark-mode .cashier-payment-option {
+  border-color: #444;
+  background: #1b1b1b;
+}
+
+html.eat2go-dark-mode .cashier-payment-option:hover {
+  border-color: #69615a;
+  background: #292929;
+}
+
+html.eat2go-dark-mode .cashier-payment-option:has(input:checked) {
+  border-color: #47a875;
+  background: #173224;
+}
+
+html.eat2go-dark-mode .cashier-payment-option-failed:has(input:checked) {
+  border-color: #d66a5e;
+  background: #3a211f;
+}
+
+html.eat2go-dark-mode .cashier-payment-pending {
+  border-color: #66532c;
+  background: #3b321f;
+  color: #f0d48b;
+}
+
+.store-profile-status-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.store-profile-status-actions .store-profile-status {
+  margin: 0;
+}
+
+.store-profile-status.is-inactive {
+  border-color: #e0d9ce;
+  background: #f5f2ee;
+  color: #6f665c;
+}
+
+.store-profile-status-form {
+  margin: 0;
+}
+
+.store-profile-status-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+.store-profile-status-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.store-profile-status-toggle.will-close {
+  border-color: #f1d8d5;
+  background: #fff5f4;
+  color: #a5443b;
+}
+
+.store-profile-status-toggle.will-close:hover {
+  border-color: #dfa19a;
+  background: #ffebe8;
+}
+
+.store-profile-status-toggle.will-open {
+  border-color: #cfe9d7;
+  background: #f1faf3;
+  color: #237342;
+}
+
+.store-profile-status-toggle.will-open:hover {
+  border-color: #a6d4b4;
+  background: #e5f6e9;
+}
+
+.store-profile-status-note {
+  color: #81776c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html.eat2go-dark-mode .store-profile-status.is-inactive {
+  border-color: #4a453f;
+  background: #302d29;
+  color: #d3c9bd;
+}
+
+html.eat2go-dark-mode .store-profile-status-toggle.will-close {
+  border-color: #70413d;
+  background: #3a211f;
+  color: #ffb0a7;
+}
+
+html.eat2go-dark-mode .store-profile-status-toggle.will-close:hover {
+  border-color: #a65c53;
+  background: #482724;
+}
+
+html.eat2go-dark-mode .store-profile-status-toggle.will-open {
+  border-color: #366a4a;
+  background: #173224;
+  color: #a9e3bb;
+}
+
+html.eat2go-dark-mode .store-profile-status-toggle.will-open:hover {
+  border-color: #4a8d63;
+  background: #1d402c;
+}
+
+html.eat2go-dark-mode .store-profile-status-note {
+  color: #b8b0a7;
+}
+
+@media (max-width: 420px) {
+  .cashier-payment-card-header {
+    flex-direction: column;
+  }
+
+  .cashier-payment-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575px) {
+  .store-profile-status-actions {
+    justify-content: flex-start;
+    margin-left: 60px;
+  }
+}
+
+@media (max-width: 900px) {
+  .store-profile-heading {
+    flex-wrap: wrap;
+  }
+
+  .store-profile-heading-copy {
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .dash-topbar {
+    gap: 8px;
+  }
+
+  .dash-topbar > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .dash-topbar > div:first-child strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .store-profile-heading {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .store-profile-heading-icon {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .store-profile-heading-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .store-profile-status-actions {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-left: 56px;
+  }
+
+  .store-profile-panels,
+  .store-profile-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .store-profile-field-wide {
+    grid-column: auto;
+  }
+
+  .store-profile-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .store-profile-actions .dash-action {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .dash-topbar {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .store-profile-heading {
+    padding: 14px;
+  }
+
+  .store-profile-status-actions {
+    align-items: stretch;
+    flex-direction: column;
+    padding-left: 0;
+  }
+
+  .store-profile-status-form,
+  .store-profile-status-toggle {
+    width: 100%;
+  }
+
+  .store-profile-preview-identity {
+    align-items: center;
+  }
+
+  .cashier-payment-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-section-eyebrow {
+  font-size: 11px;
+}
+
+.dashboard-low-stock-note {
+  font-size: 10px;
+}
+
+@media (min-width: 901px) and (max-width: 1600px) {
+  body[data-dashboard-role="admin"] .dash-nav,
+  body[data-dashboard-role="store"] .dash-nav,
+  body[data-dashboard-role="delivery-rider"] .dash-nav {
+    font-size: 15px;
+  }
+
+  body[data-dashboard-role="admin"] .dash-nav-label,
+  body[data-dashboard-role="store"] .dash-nav-label,
+  body[data-dashboard-role="delivery-rider"] .dash-nav-label {
+    font-size: 12px;
+  }
+
+  body[data-dashboard-role="admin"] .dash-topbar .small-muted,
+  body[data-dashboard-role="store"] .dash-topbar .small-muted,
+  body[data-dashboard-role="delivery-rider"] .dash-topbar .small-muted {
+    font-size: 14px;
+  }
+
+  body[data-dashboard-role="admin"] .dash-topbar strong,
+  body[data-dashboard-role="store"] .dash-topbar strong,
+  body[data-dashboard-role="delivery-rider"] .dash-topbar strong {
+    font-size: 17px;
+  }
+
+  body[data-dashboard-role="admin"] .dash-main-content p,
+  body[data-dashboard-role="admin"] .dash-main-content li,
+  body[data-dashboard-role="admin"] .dash-main-content td,
+  body[data-dashboard-role="admin"] .dash-main-content th,
+  body[data-dashboard-role="admin"] .dash-main-content label,
+  body[data-dashboard-role="admin"] .dash-main-content input:not([type="hidden"]),
+  body[data-dashboard-role="admin"] .dash-main-content select,
+  body[data-dashboard-role="admin"] .dash-main-content textarea,
+  body[data-dashboard-role="admin"] .dash-main-content button,
+  body[data-dashboard-role="store"] .dash-main-content p,
+  body[data-dashboard-role="store"] .dash-main-content li,
+  body[data-dashboard-role="store"] .dash-main-content td,
+  body[data-dashboard-role="store"] .dash-main-content th,
+  body[data-dashboard-role="store"] .dash-main-content label,
+  body[data-dashboard-role="store"] .dash-main-content input:not([type="hidden"]),
+  body[data-dashboard-role="store"] .dash-main-content select,
+  body[data-dashboard-role="store"] .dash-main-content textarea,
+  body[data-dashboard-role="store"] .dash-main-content button,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content p,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content li,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content td,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content th,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content label,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content input:not([type="hidden"]),
+  body[data-dashboard-role="delivery-rider"] .dash-main-content select,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content textarea,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content button,
+  body[data-dashboard-role="admin"] .dash-main-content .small-muted,
+  body[data-dashboard-role="store"] .dash-main-content .small-muted,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content .small-muted {
+    font-size: 15px;
+  }
+
+  body[data-dashboard-role="admin"] .dash-main-content small,
+  body[data-dashboard-role="store"] .dash-main-content small,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content small {
+    font-size: 13px;
+  }
+
+  body[data-dashboard-role="admin"] .dash-main-content h4,
+  body[data-dashboard-role="store"] .dash-main-content h4,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content h4 {
+    font-size: 18px;
+  }
+
+  body[data-dashboard-role="admin"] .dash-main-content .dash-pill,
+  body[data-dashboard-role="store"] .dash-main-content .dash-pill,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content .dash-pill,
+  body[data-dashboard-role="admin"] .dash-main-content .store-order-tab,
+  body[data-dashboard-role="store"] .dash-main-content .store-order-tab,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content .store-order-tab,
+  body[data-dashboard-role="admin"] .dash-main-content .dash-action,
+  body[data-dashboard-role="store"] .dash-main-content .dash-action,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content .dash-action,
+  body[data-dashboard-role="admin"] .dash-main-content .dash-action-outline,
+  body[data-dashboard-role="store"] .dash-main-content .dash-action-outline,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content .dash-action-outline {
+    font-size: 14px;
+  }
+
+  body[data-dashboard-role="admin"] .dash-main-content p.dashboard-section-eyebrow,
+  body[data-dashboard-role="store"] .dash-main-content p.dashboard-section-eyebrow,
+  body[data-dashboard-role="delivery-rider"] .dash-main-content p.dashboard-section-eyebrow {
+    font-size: 14px;
+  }
+
+  body[data-dashboard-role="admin"] .dashboard-low-stock-note,
+  body[data-dashboard-role="store"] .dashboard-low-stock-note,
+  body[data-dashboard-role="delivery-rider"] .dashboard-low-stock-note,
+  body[data-dashboard-role="delivery-rider"] .rider-current-eyebrow,
+  body[data-dashboard-role="delivery-rider"] .rider-current-statuses span,
+  body[data-dashboard-role="delivery-rider"] .rider-current-price-label,
+  body[data-dashboard-role="delivery-rider"] .rider-requests-heading > div > span {
+    font-size: 13px;
+  }
+
+  body[data-dashboard-role="delivery-rider"] .rider-current-statuses strong,
+  body[data-dashboard-role="delivery-rider"] .rider-current-price > strong,
+  body[data-dashboard-role="delivery-rider"] .rider-order-pricing p > span {
+    font-size: 15px;
+  }
+
+  body[data-dashboard-role="delivery-rider"] .rider-proof-heading strong,
+  body[data-dashboard-role="delivery-rider"] .rider-proof-heading small {
+    font-size: 14px;
+  }
+}
+
+.admin-restaurant-card {
+  border-color: #eee3d7 !important;
+  box-shadow: 0 4px 16px rgba(84, 55, 24, .06);
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.admin-restaurant-card:hover {
+  border-color: #f3c58f !important;
+  box-shadow: 0 8px 22px rgba(84, 55, 24, .1);
+}
+
+.admin-restaurant-control-form {
+  min-width: 0;
+}
+
+.admin-restaurant-field-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #76695d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .035em;
+}
+
+.admin-restaurant-control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-restaurant-select.form-select {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 38px 9px 13px;
+  border: 1px solid #e2d7ca;
+  border-radius: 12px;
+  background-color: #fffaf4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23765a3b' d='m3.2 5.8 4.8 4.8 4.8-4.8 1.1 1.1L8 12.8 2.1 6.9z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 13px 13px;
+  color: #30271f;
+  font-size: 13px;
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgba(55, 40, 23, .04);
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+
+.admin-restaurant-select.form-select:hover {
+  border-color: #dfa45f;
+  background-color: #fff7ec;
+}
+
+.admin-restaurant-select.form-select:focus {
+  border-color: #e58b24;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(229, 139, 36, .16);
+}
+
+.admin-restaurant-select option {
+  background: #fff;
+  color: #30271f;
+}
+
+.admin-restaurant-select option:checked {
+  background: #1d6ee8;
+  color: #fff;
+}
+
+.admin-restaurant-action {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 11px;
+  white-space: nowrap;
+}
+
+html.eat2go-dark-mode .admin-restaurant-card {
+  border-color: #3b3b3b !important;
+  background: #222 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+}
+
+html.eat2go-dark-mode .admin-restaurant-card:hover {
+  border-color: #6a4b2b !important;
+  background: #252321 !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+}
+
+html.eat2go-dark-mode .admin-restaurant-field-label {
+  color: #c2b8ab;
+}
+
+html.eat2go-dark-mode .admin-restaurant-select.form-select {
+  border-color: #4a4a4a !important;
+  background-color: #1b1b1b !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ded2c3' d='m3.2 5.8 4.8 4.8 4.8-4.8 1.1 1.1L8 12.8 2.1 6.9z'/%3E%3C/svg%3E");
+  color: #f0f0f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
+}
+
+html.eat2go-dark-mode .admin-restaurant-select.form-select:hover,
+html.eat2go-dark-mode .admin-restaurant-select.form-select:focus {
+  border-color: #a56a2d !important;
+  background-color: #24211d !important;
+}
+
+html.eat2go-dark-mode .admin-restaurant-select.form-select:focus {
+  box-shadow: 0 0 0 3px rgba(229, 139, 36, .2);
+}
+
+html.eat2go-dark-mode .admin-restaurant-select option {
+  background: #222;
+  color: #f0f0f0;
+}
+
+html.eat2go-dark-mode .admin-restaurant-select option:checked {
+  background: #1d6ee8;
+  color: #fff;
+}
+
+@media (max-width: 575px) {
+  .admin-restaurant-control-group {
+    align-items: stretch;
+  }
+
+  .admin-restaurant-action {
+    min-width: 82px;
+  }
+}

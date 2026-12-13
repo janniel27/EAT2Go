@@ -1,0 +1,10 @@
+Options -Indexes
+
+<FilesMatch "(?i)(^\.env(?:\..*)?$|^config\.php$|^database_migrate\.php$|^.*\.sql$|^composer\.(json|lock)$|^package(-lock)?\.json$|^phpunit\.xml$|^README.*$|^.*\.(log|bak|old|orig|dist)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:EAT2Go-laravel|EAT2Go-laravel-BACKUP|\.idea)(?:/|$) - [F,L,NC]
+</IfModule>

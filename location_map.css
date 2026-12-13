@@ -1,0 +1,242 @@
+.store-profile-panel-wide {
+  grid-column: 1 / -1;
+}
+
+.store-map-pin-picker {
+  display: grid;
+  gap: 9px;
+}
+
+.store-map-pin-canvas {
+  width: 100%;
+  height: 310px;
+  min-height: 250px;
+  border: 1px solid #dcd5ca;
+  border-radius: 14px;
+  background: #e8e4dc;
+  overflow: hidden;
+}
+
+.store-map-pin-canvas:focus-visible,
+.customer-delivery-map:focus-visible {
+  outline: 3px solid #ff8900;
+  outline-offset: 3px;
+}
+
+.store-map-pin-status,
+.rider-live-location-status,
+.customer-delivery-map-status {
+  margin: 0;
+  color: #675d53;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.store-map-pin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 14px;
+}
+
+.store-map-pin-actions small {
+  color: #776d63;
+  font-size: 11px;
+}
+
+.store-map-pin-actions [hidden],
+.rider-live-location-actions [hidden],
+.customer-directions-link[hidden] {
+  display: none !important;
+}
+
+.rider-live-location {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #e8ddcf;
+  border-radius: 14px;
+  background: #fffaf3;
+  color: #292929;
+}
+
+.rider-live-location > strong {
+  font-size: 14px;
+}
+
+.rider-live-location > p:first-of-type {
+  color: #675d53;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rider-live-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rider-live-location-status.is-error,
+.customer-delivery-map-status.is-error {
+  color: #a12622;
+}
+
+.customer-delivery-map-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.customer-delivery-map {
+  width: 100%;
+  height: clamp(250px, 62vw, 380px);
+  min-height: 250px;
+  border: 1px solid #dcd5ca;
+  border-radius: 14px;
+  background: #e8e4dc;
+  overflow: hidden;
+}
+
+.leaflet-div-icon.customer-delivery-marker,
+.leaflet-div-icon.rider-map-marker {
+  border: 0;
+  background: transparent;
+}
+
+.customer-delivery-marker span,
+.rider-map-marker span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  box-shadow: 0 1px 5px #0008;
+  transform: rotate(-45deg);
+}
+
+.customer-delivery-marker b,
+.rider-map-marker b {
+  display: block;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  transform: rotate(45deg);
+}
+
+.customer-delivery-marker--store span,
+.rider-map-marker--store span {
+  background: #ff8900;
+}
+
+.rider-map-marker--pickup span {
+  background: #a97931;
+}
+
+.customer-delivery-marker--rider span {
+  background: #e97900;
+}
+
+.rider-map-marker--rider span {
+  background: #e97900;
+}
+
+.customer-delivery-marker--customer span,
+.rider-map-marker--customer span {
+  background: #d93f35;
+}
+
+.customer-delivery-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  color: #62584f;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.customer-delivery-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.customer-map-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.customer-map-dot--store {
+  background: #ff8900;
+}
+
+.customer-map-dot--rider {
+  background: #e97900;
+}
+
+.customer-map-dot--customer {
+  background: #d93f35;
+}
+
+.customer-directions-link {
+  align-self: flex-start;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #ff8900;
+  color: #292929;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.customer-directions-link:hover {
+  background: #e97900;
+  color: #292929;
+}
+
+.customer-delivery-map-note {
+  color: #776d63;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.rider-route-status.is-error {
+  color: #a12622;
+}
+
+body.eat2go-dark-mode .customer-delivery-map-status,
+body.eat2go-dark-mode .customer-delivery-map-legend,
+body.eat2go-dark-mode .customer-delivery-map-note {
+  color: #bdb5aa;
+}
+
+body.eat2go-dark-mode .customer-delivery-map-status.is-error {
+  color: #ff9b91;
+}
+
+html.eat2go-dark-mode .rider-route-status.is-error {
+  color: #ff9b91;
+}
+
+@media (max-width: 575px) {
+  .store-map-pin-canvas {
+    height: 270px;
+    min-height: 240px;
+  }
+
+  .rider-live-location-actions {
+    flex-direction: column;
+  }
+
+  .rider-live-location-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}

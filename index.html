@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <meta name="theme-color" content="#FF8900">
+  <title>EAT2Go — Food Ordering</title>
+  <!-- Bootstrap 5.3.3 Framework -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Custom EAT2Go App Styles -->
+  <link rel="stylesheet" href="style.css?v=20261204-order-success-theme-contrast-v3">
+  <link rel="stylesheet" href="delivery_chat.css?v=20261202-chat">
+  <link rel="stylesheet" href="location_map.css?v=20261203-road-routing">
+  <!-- Leaflet 2D GPS Mapping Library -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="is-loading">
+  <!-- Unique Animated EAT2Go Food Delivery Splash Screen -->
+  <div class="splash-screen" id="splash-screen" role="status" aria-live="polite">
+    <div class="splash-content">
+      <div class="splash-ring-container">
+        <div class="splash-ring-glow"></div>
+        <div class="splash-center-art">
+          <div class="splash-phone-mockup">
+            <div class="splash-awning"></div>
+            <div class="splash-screen-store">
+              <span class="splash-store-cart" aria-hidden="true">🛒</span>
+              <div class="splash-store-btn"></div>
+            </div>
+          </div>
+          <div class="splash-rider-scooter">
+            <div class="splash-speed-wind"><i></i><i></i><i></i></div>
+            <span class="splash-rider-emoji" aria-hidden="true">🛵</span>
+            <span class="splash-package-box" aria-hidden="true">📦</span>
+          </div>
+        </div>
+      </div>
+      <div class="splash-brand-wrap">
+        <h1 class="splash-title">EAT2Go</h1>
+        <p class="splash-sub">GOOD FOOD. DELIVERED FAST.</p>
+      </div>
+      <div class="splash-loading-track">
+        <span class="splash-loading-progress"></span>
+      </div>
+      <p class="splash-loading-text">Preparing fresh local meals...</p>
+    </div>
+  </div>
+
+  <!-- Welcome screen appears after the splash artwork -->
+  <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title" hidden>
+    <div class="welcome-hero">
+      <div class="welcome-art-wrap">
+        <span class="welcome-speed-trails" aria-hidden="true"><i></i><i></i><i></i></span>
+        <img class="welcome-illustration" src="assets/splash-delivery.png" alt="EAT2Go online ordering and delivery">
+        <span class="welcome-smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="welcome-copy">
+        <p class="welcome-kicker">WELCOME TO</p>
+        <h1 class="welcome-title" id="welcome-title" aria-label="EAT2Go!"><span class="welcome-title-letter">E</span><span class="welcome-title-letter">A</span><span class="welcome-title-letter">T</span><span class="welcome-title-letter">2</span><span class="welcome-title-letter">G</span><span class="welcome-title-letter">o</span><span class="welcome-title-letter welcome-title-exclamation">!</span></h1>
+        <p class="welcome-description">Good Food. Fast Delivery.</p>
+        <button type="button" class="welcome-start" id="get-started">GET STARTED</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="customer-app" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home" aria-label="EAT2Go home"><img class="brand-logo" src="assets/eat2go-logo.png" alt="EAT2Go"></a>
+      <div class="side-label">MENU</div>
+      <button type="button" class="nav-item active" data-page="home"><span>⌂</span> Home</button>
+      <button type="button" class="nav-item" data-page="menu"><span>▦</span> Browse menu</button>
+      <button type="button" class="nav-item" data-page="stores"><span>⌂</span> Popular stores</button>
+      <button type="button" class="nav-item" data-page="orders"><span>▤</span> My orders</button>
+      <button type="button" class="nav-item authenticated-only" data-page="favorites" hidden><span>♡</span> Favorites</button>
+      <div class="side-label account-label">ACCOUNT</div>
+      <button type="button" class="nav-item" data-page="profile"><span>◉</span> My profile</button>
+      <button type="button" class="nav-item" data-page="cart"><span>🛒</span> My cart <b class="nav-count" id="side-cart-count">0</b></button>
+      <div class="sidebar-promo"><div class="promo-emoji">🍔</div><strong>Hungry?</strong><p>Your next favorite meal is just a few taps away.</p><button data-page="menu" class="small-orange">Order now</button></div>
+      <div class="side-footer">© 2026 EAT2Go</div>
+    </aside>
+
+    <main class="main-area search-page-active" id="store-dashboard" tabindex="-1">
+      <header class="topbar">
+        <div class="topbar-row-top">
+          <button type="button" class="location location-btn" id="location-picker-btn" aria-label="Select delivery location">
+            <span class="location-pin" aria-hidden="true">📍</span>
+            <span class="location-text-wrap">
+              <small>Deliver to&nbsp;</small>
+              <strong id="current-delivery-address">Purok 1, Poblacion, Lianga, Surigao del Sur <span aria-hidden="true">▾</span></strong>
+            </span>
+          </button>
+          <label class="searchbox">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
+            <input id="global-search" type="search" aria-label="Search products by name, category, or store" placeholder="Search dishes, products, or stores...">
+          </label>
+          <div class="top-actions">
+            <button type="button" class="icon-button mobile-cart-top-btn" data-page="cart" aria-label="Cart">🛒<b class="mobile-cart-badge" id="topbar-cart-count" hidden>0</b></button>
+            <div class="notification-center authenticated-only" id="notification-center" hidden>
+              <button type="button" class="icon-button notification-button" id="notification-button" data-notifications aria-label="Notifications, all caught up" aria-expanded="false" aria-controls="notification-panel">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>
+                <span class="notification-badge" id="notification-badge" aria-hidden="true" hidden>0</span>
+              </button>
+              <section class="notification-panel" id="notification-panel" aria-labelledby="notification-title" hidden>
+                <header class="notification-panel-header">
+                  <div>
+                    <h2 id="notification-title">Notifications</h2>
+                    <p id="notification-status" aria-live="polite">You're all caught up</p>
+                  </div>
+                  <button type="button" class="notification-close" data-notifications-close aria-label="Close notifications">×</button>
+                </header>
+                <div class="notification-items" id="notification-items" aria-live="polite"></div>
+                <footer class="notification-panel-footer">
+                  <button type="button" id="notification-clear-all" data-notification-clear-all hidden>Clear all</button>
+                  <button type="button" id="notification-mark-read" data-notification-read hidden>Mark as read</button>
+                </footer>
+              </section>
+            </div>
+            <button type="button" class="icon-button desktop-favorites authenticated-only" data-page="favorites" aria-label="Favorites" hidden>♡</button>
+            <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path></svg><svg class="theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
+            <a class="store-account-link" id="store-account-link" href="login.php?role=Customer">Log in</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div>
+            <h1>What are you craving <span>today?</span></h1>
+            <p class="muted">Freshly prepared favorites from local kitchens.</p>
+          </div>
+        </div>
+        <div class="promo-carousel" id="promo-carousel" aria-label="Food promotions">
+          <article class="hero-banner promo-slide promo-slide-one" aria-roledescription="slide" aria-label="1 of 3">
+            <img class="hero-artwork" src="assets/good-food-good-mood.png" alt="" aria-hidden="true">
+            <div class="hero-copy"><span class="hero-tag">LOCAL FAVORITES</span><h2>GOOD FOOD,<br>GOOD MOOD</h2><p>Freshly made favorites from kitchens in Lianga.</p><button class="white-button" data-page="menu">Explore menu <span aria-hidden="true">→</span></button></div>
+          </article>
+          <article class="hero-banner promo-slide promo-slide-two" aria-roledescription="slide" aria-label="2 of 3">
+            <div class="hero-copy"><span class="hero-tag">MADE FRESH FOR YOU</span><h2>Find your new<br>favorite bite.</h2><p>Explore the menu and order something delicious today.</p><button class="white-button" data-page="menu">Browse food <span aria-hidden="true">→</span></button></div>
+          </article>
+          <article class="hero-banner promo-slide promo-slide-three" aria-roledescription="slide" aria-label="3 of 3">
+            <div class="hero-copy"><span class="hero-tag">NEARBY AND DELICIOUS</span><h2>Good food,<br>made easy.</h2><p>Discover local stores and see what is available.</p><button class="white-button" data-page="stores">Find a store <span aria-hidden="true">→</span></button></div>
+          </article>
+        </div>
+        <div class="promo-dots" role="group" aria-label="Choose promotion">
+          <button type="button" class="promo-dot active" data-promo="0" aria-label="Show promotion 1" aria-pressed="true"></button>
+          <button type="button" class="promo-dot" data-promo="1" aria-label="Show promotion 2" aria-pressed="false"></button>
+          <button type="button" class="promo-dot" data-promo="2" aria-label="Show promotion 3" aria-pressed="false"></button>
+          <button type="button" class="promo-toggle" id="promo-toggle" aria-label="Start automatic promotions" aria-pressed="false">▶</button>
+        </div>
+        <div class="section-heading"><div><h2>Explore categories</h2><p class="muted">Find something you'll love</p></div><button class="text-button" data-page="menu">See all →</button></div>
+        <div class="category-grid" id="category-grid" role="group" aria-label="Filter menu by category"></div>
+        <div class="section-heading products-section-heading"><div><h2>FOODS &amp; DRINKS</h2><p class="muted">Fresh picks available from local kitchens</p></div><button class="text-button" data-page="menu">SEE ALL</button></div>
+        <div class="product-grid" id="home-products"></div>
+        <div class="section-heading store-section-heading"><div><h2>Popular Stores</h2><p class="muted">Discover local favorites and browse their menus</p></div><button class="text-button" data-page="stores">SEE ALL</button></div>
+        <div class="store-grid home-store-grid" id="home-stores" aria-live="polite"></div>
+      </section>
+
+      <section class="page" id="page-menu">
+        <button type="button" class="back-button menu-back-button" data-page="home">← Back to Home</button>
+        <div class="page-heading"><div><p class="eyebrow">MADE FRESH FOR YOU</p><h1>Our menu</h1><p class="muted">Discover your next favorite bite.</p></div></div>
+        <p class="store-filter-notice" id="store-filter-notice" hidden>Showing menu for <strong id="selected-store-name"></strong><button type="button" class="text-button" data-clear-store>Browse all products</button></p>
+        <div class="catalog-toolbar">
+          <p class="muted" id="catalog-result-count" role="status" aria-live="polite"></p>
+          <div class="catalog-sort-label">
+            <span id="product-sort-label">Sort by</span>
+            <div class="sort-select-control" id="product-sort-control">
+              <select id="product-sort" class="sort-native-select" tabindex="-1" aria-hidden="true">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+              </select>
+              <button type="button" class="sort-select-trigger" id="product-sort-trigger" role="combobox" aria-labelledby="product-sort-label product-sort-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="product-sort-options">
+                <span id="product-sort-value">Featured</span>
+                <span class="sort-select-caret" aria-hidden="true"></span>
+              </button>
+              <div class="sort-select-menu" id="product-sort-options" role="listbox" aria-labelledby="product-sort-label" hidden>
+                <div class="sort-select-option" id="product-sort-option-featured" role="option" aria-selected="true" tabindex="-1" data-sort-option="featured">Featured</div>
+                <div class="sort-select-option" id="product-sort-option-price-asc" role="option" aria-selected="false" tabindex="-1" data-sort-option="price-asc">Price: low to high</div>
+                <div class="sort-select-option" id="product-sort-option-price-desc" role="option" aria-selected="false" tabindex="-1" data-sort-option="price-desc">Price: high to low</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="filter-row" id="menu-filters" role="group" aria-label="Filter menu by category"></div>
+        <div class="product-grid" id="menu-products"></div>
+      </section>
+
+      <section class="page" id="page-stores">
+        <div class="page-heading"><div><p class="eyebrow">LOCAL KITCHENS</p><h1>Explore stores</h1><p class="muted">Browse open stores and the products they have available.</p></div></div>
+        <div class="store-filter-row" role="group" aria-label="Filter stores"><button type="button" class="filter-chip active" data-store-filter="all" aria-pressed="true">All stores</button><button type="button" class="filter-chip" data-store-filter="open" aria-pressed="false">Open now</button></div>
+        <div class="store-grid" id="store-list" aria-live="polite"></div>
+      </section>
+
+      <section class="page" id="page-cart">
+        <div class="cart-layout"><div class="cart-items" id="cart-items"></div><aside class="summary-card" id="cart-summary"></aside></div>
+      </section>
+
+      <section class="page" id="page-checkout">
+        <div class="page-heading"><div><p class="eyebrow">ONE LAST STEP</p><h1>Checkout</h1><p class="muted" id="checkout-description">Confirm your delivery details.</p></div></div>
+        <form class="checkout-layout" id="checkout-form">
+          <div class="checkout-form-card">
+            <h2>Fulfillment</h2>
+            <label class="radio-option">
+              <input type="radio" name="fulfillment_type" value="Delivery" checked>
+              <span aria-hidden="true">🛵</span>
+              <span class="radio-option-copy"><strong>Delivery</strong><small>Have your order brought to your address</small></span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="fulfillment_type" value="Pickup">
+              <span aria-hidden="true">🏪</span>
+              <span class="radio-option-copy"><strong>Pickup</strong><small>Collect your order from the restaurant</small></span>
+            </label>
+
+            <h2>Customer information</h2>
+            <label class="checkout-field" for="checkout-name">
+              <span>Full name</span>
+              <input id="checkout-name" required name="name" maxlength="120" autocomplete="name" placeholder="Enter your full name">
+            </label>
+            <label class="checkout-field" for="checkout-phone">
+              <span>Phone number</span>
+              <input id="checkout-phone" required name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="09XX XXX XXXX">
+            </label>
+            <label class="checkout-field checkout-field-full" for="checkout-address">
+              <span>Delivery address</span>
+              <textarea id="checkout-address" required name="address" maxlength="255" autocomplete="street-address" rows="3" placeholder="House number, street, barangay"></textarea>
+            </label>
+            <section class="checkout-delivery-pin checkout-field-full" id="checkout-delivery-pin" aria-labelledby="checkout-pin-title">
+              <div class="checkout-delivery-pin-copy">
+                <span class="checkout-delivery-pin-icon" aria-hidden="true">📍</span>
+                <div>
+                  <h3 id="checkout-pin-title">Share a delivery pin <small>Optional</small></h3>
+                  <p>Share only at the delivery address. Your assigned rider can view the pin. Map tiles may reveal the area; addresses are not geocoded.</p>
+                </div>
+              </div>
+              <div class="checkout-delivery-pin-actions">
+                <button class="checkout-pin-button" id="checkout-pin-set" type="button">Use my current location</button>
+                <button class="checkout-pin-clear" id="checkout-pin-clear" type="button" hidden>Clear pin</button>
+              </div>
+              <input type="hidden" name="customer_latitude" id="checkout-customer-latitude">
+              <input type="hidden" name="customer_longitude" id="checkout-customer-longitude">
+              <p class="checkout-pin-status" id="checkout-pin-status" role="status" aria-live="polite">No GPS pin set. GPS pins must be inside Lianga, Surigao del Sur; written addresses are not geocoded.</p>
+            </section>
+
+            <h2>Payment method</h2>
+            <label class="radio-option">
+              <input id="cash-payment-method" type="radio" name="payment" value="Cash on Delivery" checked>
+              <span aria-hidden="true">💵</span>
+              <span class="radio-option-copy"><strong id="cash-payment-title">Cash on delivery</strong><small id="cash-payment-help">Pay when your order arrives</small></span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="payment" value="GCash">
+              <img class="payment-method-logo" src="assets/gcash-logo.png" alt="">
+              <span class="radio-option-copy"><strong>GCash</strong><small>Payment instructions will be provided by the store</small></span>
+            </label>
+          </div>
+          <aside class="summary-card" id="checkout-summary" aria-live="polite"></aside>
+        </form>
+      </section>
+
+      <section class="page" id="page-orders">
+        <div class="page-heading"><div><p class="eyebrow">YOUR EAT2GO ACTIVITY</p><h1>My orders</h1><p class="muted">Track active orders or revisit your completed and cancelled orders.</p></div></div><div id="orders-list" class="orders-list"></div><section id="complaints-list" class="orders-list" aria-live="polite"></section>
+      </section>
+
+      <section class="page" id="page-favorites">
+        <div class="page-heading"><div><p class="eyebrow">SAVED FOR LATER</p><h1>Your favorites</h1><p class="muted">All the things you love, in one place.</p></div></div><div class="product-grid" id="favorite-products"></div><div class="favorites-store-section"><h2>Favorite stores</h2><div class="store-grid" id="favorite-stores"></div></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-heading profile-page-heading">
+          <div><p class="eyebrow">YOUR ACCOUNT</p><h1>My profile</h1><p class="muted">Manage your personal information and preferences.</p></div>
+          <button type="button" class="profile-settings-button" data-page="settings"><span aria-hidden="true">⚙</span> Settings</button>
+        </div>
+        <div class="profile-card customer-profile-card">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profile-avatar" aria-hidden="true">E</div>
+            <label class="profile-picture-label" for="customer-profile-picture">Change photo</label>
+            <input id="customer-profile-picture" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Upload profile picture">
+          </div>
+          <div class="profile-details">
+            <h2 id="profile-display-name">Customer information</h2>
+            <p class="muted">View and update your account details.</p>
+            <form id="customer-info-form" class="customer-info-form">
+              <p id="profile-message" class="profile-message" role="status" aria-live="polite"></p>
+              <div class="profile-field-grid">
+                <div class="profile-field">
+                  <label for="customer-full-name">Full name</label>
+                  <input id="customer-full-name" name="full_name" autocomplete="name" maxlength="120" required placeholder="Enter your full name">
+                </div>
+                <div class="profile-field">
+                  <label for="customer-email">Email address</label>
+                  <input id="customer-email" name="email" type="email" autocomplete="email" maxlength="190" required placeholder="you@example.com">
+                </div>
+                <div class="profile-field">
+                  <label for="customer-phone">Phone number</label>
+                  <input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="09XX XXX XXXX">
+                </div>
+                <div class="profile-field profile-field-full">
+                  <label for="customer-address">Delivery address</label>
+                  <textarea id="customer-address" name="address" autocomplete="street-address" rows="3" maxlength="255" placeholder="House number, street, barangay, municipality"></textarea>
+                </div>
+              </div>
+              <div class="profile-actions">
+                <button class="orange-button" type="submit" id="save-customer-info">Save information</button>
+                <button class="profile-secondary-button" type="button" data-page="orders">View my orders</button>
+                <a class="logout-button" href="logout.php" aria-label="Log out of your EAT2Go account"><span aria-hidden="true">↪</span> Log out</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1><p class="muted">Personalize how EAT2Go looks and feels on this device.</p></div></div>
+        <div class="settings-list">
+          <section class="settings-group" aria-labelledby="settings-display-title">
+            <h2 id="settings-display-title">Display preferences</h2>
+            <label class="settings-option" for="setting-theme">
+              <span><strong>Appearance</strong><small>Choose light or dark mode for this device.</small></span>
+              <select id="setting-theme" aria-label="Color theme">
+                <option value="light">Light mode</option>
+                <option value="dark">Dark mode</option>
+              </select>
+            </label>
+            <label class="settings-option" for="setting-reduced-motion">
+              <span><strong>Reduce animations</strong><small>Use fewer motion effects throughout the app.</small></span>
+              <input id="setting-reduced-motion" type="checkbox">
+            </label>
+            <label class="settings-option" for="setting-compact-menu">
+              <span><strong>Compact menu cards</strong><small>Show smaller product cards to fit more on screen.</small></span>
+              <input id="setting-compact-menu" type="checkbox">
+            </label>
+            <p class="settings-saved" id="settings-saved" role="status" aria-live="polite">Settings are saved on this device.</p>
+          </section>
+          <section class="settings-group" aria-labelledby="settings-account-title">
+            <h2 id="settings-account-title">Account</h2>
+            <button type="button" class="settings-link" data-page="profile"><span>Personal information</span><span aria-hidden="true">→</span></button>
+            <a class="settings-link" href="logout.php"><span>Log out</span><span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-detail">
+        <div id="detail-content"></div>
+      </section>
+
+      <section class="page" id="page-store-detail">
+        <button class="back-button" data-page="stores">← Back to stores</button>
+        <div id="store-detail-header" class="mb-4"></div>
+        <section class="store-detail-panel" id="store-detail-menu-panel" role="tabpanel" aria-labelledby="store-menu-tab">
+          <div class="mb-4">
+            <h3 class="h6 fw-bold mb-2">📍 Store Location</h3>
+            <div id="store-map-container" class="border rounded-4 overflow-hidden" style="height:220px; background:#f0ece7; z-index:1;"></div>
+          </div>
+          <div class="section-heading"><div><h2 id="store-menu-title">In-Store Menu Catalog</h2><p class="muted">Fresh dishes prepared directly by this kitchen</p></div></div>
+          <div class="product-grid" id="store-menu-products"></div>
+        </section>
+        <section class="store-detail-panel" id="store-detail-about-panel" role="tabpanel" aria-labelledby="store-about-tab" hidden></section>
+        <section class="store-detail-panel" id="store-detail-reviews-panel" role="tabpanel" aria-labelledby="store-reviews-tab" hidden>
+          <p class="store-review-loading" role="status">Select Reviews to load customer ratings.</p>
+        </section>
+      </section>
+
+      <section class="page" id="page-tracking">
+        <button class="back-button" data-page="orders">← Back to orders</button>
+        <div class="page-heading"><div><p class="eyebrow">ORDER UPDATES</p><h1>Order Tracking</h1><p class="muted">Current order and delivery status, refreshed every 15 seconds. Live rider GPS is not available.</p></div></div>
+        <div id="tracking-content"></div>
+      </section>
+
+      <footer class="main-footer"><span>🍊 <strong>EAT2Go</strong> — Good food, good mood.</span><span>Made with care in Lianga</span></footer>
+    </main>
+    <nav class="mobile-nav" aria-label="Main navigation">
+      <button type="button" data-page="home" class="active"><span class="mobile-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-6h-5v6h-6z"></path></svg></span><span class="mobile-nav-label">Home</span></button>
+      <button type="button" data-page="stores"><span class="mobile-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6zM4 10v10h16V10"></path><path d="M3 10a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 3 0M9 20v-6h6v6"></path></svg></span><span class="mobile-nav-label">Stores</span></button>
+      <button type="button" data-page="orders"><span class="mobile-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4.5h6M9 10h6M9 14h6M9 18h3"></path></svg></span><span class="mobile-nav-label">Orders</span></button>
+      <button type="button" data-page="cart" class="mobile-cart-button"><span class="mobile-nav-icon mobile-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><b class="mobile-cart-badge" id="mobile-cart-count" hidden>0</b></span><span class="mobile-nav-label">Cart</span></button>
+      <button type="button" data-page="profile"><span class="mobile-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg></span><span class="mobile-nav-label">Profile</span></button>
+    </nav>
+    <aside class="menu-cart-bar" id="menu-cart-bar" hidden aria-live="polite">
+      <div><strong>Your cart</strong><span id="menu-cart-summary"></span></div>
+      <button type="button" class="orange-button" data-page="cart">View cart and checkout <span aria-hidden="true">→</span></button>
+    </aside>
+    <div class="cart-drawer-backdrop" id="cart-drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true" inert>
+      <div class="cart-drawer-header"><div><h2 id="cart-drawer-title">Your cart</h2><p id="cart-drawer-count" class="muted"></p></div><button type="button" class="cart-drawer-close" data-cart-close aria-label="Close shopping cart">×</button></div>
+      <div class="cart-drawer-items" id="cart-drawer-items"></div>
+      <div class="cart-drawer-footer" id="cart-drawer-summary"></div>
+    </aside>
+  </div>
+  <div class="order-success-backdrop" id="order-success-backdrop" hidden>
+    <section class="order-success-modal" role="dialog" aria-modal="true" aria-labelledby="order-success-title" aria-describedby="order-success-message">
+      <div class="order-success-art" aria-hidden="true">
+        <span class="success-spark spark-one">✦</span>
+        <span class="success-spark spark-two">✦</span>
+        <span class="success-spark spark-three">✦</span>
+        <span class="success-spark spark-four">✦</span>
+        <span class="success-spark spark-five">✦</span>
+        <span class="success-spark spark-six">✦</span>
+        <span class="success-check">
+          <svg viewBox="0 0 64 64"><path d="M18 33l10 10 20-22"></path></svg>
+        </span>
+      </div>
+      <p class="order-success-eyebrow" id="order-success-eyebrow">ORDER CONFIRMED</p>
+      <h2 id="order-success-title">Order placed successfully!</h2>
+      <p id="order-success-message">Your order is now being prepared.</p>
+      <button type="button" class="orange-button order-success-action" id="order-success-action"><span id="order-success-action-label">View my order</span> <span aria-hidden="true">→</span></button>
+    </section>
+  </div>
+
+  <!-- Select Delivery Location Modal -->
+  <div class="location-modal-backdrop" id="location-modal-backdrop" hidden></div>
+  <div class="location-modal" id="location-modal" hidden role="dialog" aria-labelledby="location-modal-title">
+    <div class="location-modal-content">
+      <h2 id="location-modal-title">Select Delivery Location</h2>
+      <div class="location-options">
+        <button type="button" class="location-option-card gps-option" data-select-address="Purok 4, Poblacion, Lianga, Surigao del Sur">
+          <span class="location-option-icon">🎯</span>
+          <span class="location-card-text">
+            <strong>Use Current GPS Location</strong>
+            <small>Purok 4, Poblacion, Lianga, Surigao del Sur</small>
+          </span>
+        </button>
+        <button type="button" class="location-option-card selected" data-select-address="Purok 1, Poblacion, Lianga, Surigao del Sur">
+          <span class="location-option-icon">📍</span>
+          <span class="location-card-text">
+            <strong>Home</strong>
+            <small>Purok 1, Poblacion, Lianga, Surigao del Sur</small>
+          </span>
+        </button>
+        <button type="button" class="location-option-card" data-select-address="Municipal Hall, Lianga, Surigao del Sur">
+          <span class="location-option-icon">📍</span>
+          <span class="location-card-text">
+            <strong>Office / Work</strong>
+            <small>Municipal Hall, Lianga, Surigao del Sur</small>
+          </span>
+        </button>
+        <button type="button" class="location-option-card" data-select-address="Purok 2, Diatagon, Lianga, Surigao del Sur">
+          <span class="location-option-icon">📍</span>
+          <span class="location-card-text">
+            <strong>Beach Resort</strong>
+            <small>Purok 2, Diatagon, Lianga, Surigao del Sur</small>
+          </span>
+        </button>
+      </div>
+      <div class="add-address-form mt-3">
+        <p class="fw-bold mb-2 small">Add New Address:</p>
+        <input type="text" id="new-address-label" class="form-control form-control-sm mb-2" placeholder="Label (e.g. Beach House)" aria-label="Address label">
+        <input type="text" id="new-address-full" class="form-control form-control-sm mb-3" placeholder="Full Address in Lianga" aria-label="Full address in Lianga">
+      </div>
+      <div class="location-modal-actions">
+        <button type="button" class="btn btn-link text-muted fw-bold text-decoration-none" id="close-location-modal">Cancel</button>
+        <button type="button" class="orange-button py-2 px-4" id="save-location-btn" style="width:auto;margin:0">Save &amp; Done</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="script.js?v=20261204-order-success-copy"></script>
+  <script src="delivery_chat.js?v=20261202-chat-order-code"></script>
+  <script src="lianga_area.js?v=20261203-lianga-only"></script>
+  <script src="road_route.js?v=20261203-lianga-only"></script>
+  <script src="customer_delivery_map.js?v=20261203-lianga-only-v3"></script>
+  <script src="role.js?v=20261203-welcome-once-per-session"></script>
+</body>
+</html>

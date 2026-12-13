@@ -1,0 +1,41 @@
+# Private credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/auth.json
+**/auth.json
+# Dependencies and build/runtime output
+vendor/
+node_modules/
+.idea/
+.vscode/
+EAT2Go-laravel-BACKUP/
+*.log
+*.bak
+*.zip
+*.sqlite
+.phpunit.result.cache
+EAT2Go-laravel/bootstrap/cache/*
+!EAT2Go-laravel/bootstrap/cache/.gitignore
+EAT2Go-laravel/storage/**
+!EAT2Go-laravel/storage/**/
+!EAT2Go-laravel/storage/**/.gitignore
+# Database dumps (only reviewed schema and demo scripts are tracked)
+*.sql
+!/database.sql
+!/database_cart_upgrade.sql
+!/database_demo_seed.sql
+!/eat2go_schema_only.sql
+!/EAT2Go-laravel/database/stakeholder_workflow_upgrade.sql
+# User-uploaded media: keep only the four bundled demo product assets and access rules
+/uploads/**
+!/uploads/**/
+!/uploads/**/.htaccess
+!/uploads/product_media/product_1_caramel-frappuccino.png
+!/uploads/product_media/product_1_cheesy-fries.png
+!/uploads/product_media/product_1_cheesy-lava-burger.png
+!/uploads/product_media/product_1_shawarma-wrap.png
